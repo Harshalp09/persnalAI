@@ -1,0 +1,5 @@
+1)Activate your virtual environment
+--->.\venv\Scripts\Activate.ps1
+
+2)Start the backend
+-->uvicorn backend.main:app --reload

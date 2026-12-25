@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1714">
+  <meta name="description" content="VAANI AI — your multilingual personal companion.">
+  <title>VAANI AI — Your personal companion</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="VAANI AI home">
+        <span class="brand-mark"></span>
+        <span>
+          <span class="brand-ai"></span>
+        </span>
+      </a>
+
+      <div class="workspace-label">YOUR WORKSPACE</div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="understand"><span>✧</span> Understand text</button>
+        <button class="nav-item" data-view="voice"><span>◖</span> Voice companion <i class="soon">BETA</i></button>
+        <button class="nav-item" data-view="documents"><span>▤</span> Documents</button>
+        <button class="nav-item" data-view="history"><span>◷</span> Your history</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings & privacy</button>
+        <button class="nav-item hidden" id="adminNav" data-view="admin"><span>▦</span> Admin analytics</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <span class="privacy-icon">⌑</span>
+          <div>
+            <strong>Your privacy matters</strong>
+            <p>Your content is processed only when you ask.</p>
+          </div>
+        </div>
+        <button class="profile-mini" id="profileButton">
+          <span class="avatar" id="avatar">G</span>
+          <span>
+            <strong id="profileName">Guest user</strong>
+            <small id="profileStatus">Not signed in</small>
+          </span>
+          <span class="dots">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">
+          Workspace <span>/</span>
+          <strong id="pageTitle">Overview</strong>
+        </div>
+        <div class="top-actions">
+          <span class="secure-pill"><i></i> Private session</span>
+          <button class="icon-button" id="authButton">Sign in</button>
+        </div>
+      </header>
+
+      <!-- Overview -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL AI COMPANION</div>
+            <h1>Understand more.<br><em>Feel understood.</em></h1>
+            <p>Meet a calmer, more natural way to understand information, communicate across languages, and learn at your own pace.</p>
+            <button class="primary-button" data-go="understand">Explore <span>→</span></button>
+          </div>
+          <div class="hero-orb">
+            <div class="orb-ring ring-one"></div>
+            <div class="orb-ring ring-two"></div>
+            <div class="orb-core">
+              <span>V</span>
+              <small>LISTENING TO YOU</small>
+            </div>
+            <div class="orb-spark spark-a">✦</div>
+            <div class="orb-spark spark-b">✧</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">A LITTLE HELP, A LOT OF CLARITY</span>
+            <h2>What would you like to do?</h2>
+          </div>
+          <span class="muted">Made to work together</span>
+        </div>
+
+        <div class="feature-grid">
+          <button class="feature-card" data-go="understand">
+            <span class="feature-icon mint">✧</span>
+            <span class="feature-title">Understand anything</span>
+            <span class="feature-desc">Make complicated text feel simple and clear.</span>
+            <span class="feature-arrow">↗</span>
+          </button>
+          <button class="feature-card" data-go="understand">
+            <span class="feature-icon peach">文</span>
+            <span class="feature-title">Translate naturally</span>
+            <span class="feature-desc">Keep the meaning, tone, and context intact.</span>
+            <span class="feature-arrow">↗</span>
+          </button>
+          <button class="feature-card" data-go="voice">
+            <span class="feature-icon lilac">◖</span>
+            <span class="feature-title">Talk with VAANI</span>
+            <span class="feature-desc">A voice companion for natural conversations. Microphone access starts only after you press the voice button.</span>
+            <span class="feature-arrow">↗</span>
+          </button>
+          <button class="feature-card" data-go="documents">
+            <span class="feature-icon blue">▤</span>
+            <span class="feature-title">Read documents</span>
+            <span class="feature-desc">Bring documents and images into focus.</span>
+            <span class="feature-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="welcome-panel">
+            <div>
+              <span class="eyebrow">A COMPANION THAT ADAPTS</span>
+              <h3>One intelligence.<br>Many ways to help.</h3>
+              <p>Choose how VAANI communicates. Your preferences stay yours.</p>
+            </div>
+            <div class="personality-row">
+              <button class="personality selected" data-personality="friendly">
+                <span class="personality-avatar green">☺</span>
+                <strong>Friendly</strong>
+                <small>Warm & patient</small>
+              </button>
+              <button class="personality" data-personality="energetic">
+                <span class="personality-avatar orange">✦</span>
+                <strong>Energetic</strong>
+                <small>Bright & curious</small>
+              </button>
+              <button class="personality" data-personality="wise">
+                <span class="personality-avatar purple">◉</span>
+                <strong>Wise</strong>
+                <small>Calm & thoughtful</small>
+              </button>
+            </div>
+          </div>
+          <div class="language-panel">
+            <span class="eyebrow">YOUR LANGUAGE</span>
+            <h3>Feel at home.</h3>
+            <p>Choose the language you'd like VAANI to use.</p>
+            <select id="languageSelect" aria-label="Preferred language">
+              <option value="en">English</option>
+              <option value="mr">मराठी · Marathi</option>
+              <option value="hi">हिन्दी · Hindi</option>
+              <option value="kn">ಕನ್ನಡ · Kannada</option>
+              <option value="te">తెలుగు · Telugu</option>
+            </select>
+            <span class="tiny-note">You can change this anytime.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Understand text -->
+      <section class="view" id="view-understand">
+        <div class="page-intro">
+          <span class="eyebrow">SMART CONTEXT INTELLIGENCE</span>
+          <h1>Let's make sense of it.</h1>
+          <p>Paste text and choose how you'd like VAANI to help. Your text is not saved unless you ask. When AI is configured, submitted content is sent to that provider for processing; do not include passwords, OTPs, or sensitive information.</p>
+        </div>
+
+        <div class="work-card">
+          <div class="work-card-head">
+            <div>
+              <strong>Your text</strong>
+              <small>Messages, paragraphs, notices, or anything you want to understand</small>
+            </div>
+            <button class="text-button" id="pasteButton">↳ Paste from clipboard</button>
+          </div>
+          <textarea id="sourceText" maxlength="12000" placeholder="Paste or type something here…" aria-label="Text to process"></textarea>
+          <div class="input-footer">
+            <span id="charCount">0 / 12,000</span>
+            <span id="smartType">⌑ Content is inspected locally in your browser</span>
+          </div>
+          <p class="tiny-note" id="sensitiveNotice" role="status" aria-live="polite"></p>
+          <div class="action-row">
+            <label class="field-label" for="operationSelect">I want to</label>
+            <select id="operationSelect">
+              <option value="explain">Explain simply</option>
+              <option value="translate">Translate</option>
+              <option value="summarize">Summarize</option>
+              <option value="reply">Suggest a reply</option>
+              <option value="vocabulary">Find vocabulary</option>
+              <option value="scam_check">Check scam warning signs</option>
+              <option value="grammar">Improve grammar</option>
+              <option value="pronunciation">Pronunciation practice</option>
+              <option value="study_notes">Create study notes and questions</option>
+              <option value="form_help">Explain a form or notice</option>
+            </select>
+            <label class="field-label" for="targetLanguage">Into</label>
+            <select id="targetLanguage">
+              <option value="en">English</option>
+              <option value="mr">Marathi</option>
+              <option value="hi">Hindi</option>
+              <option value="kn">Kannada</option>
+              <option value="te">Telugu</option>
+            </select>
+            <button class="primary-button" id="processButton">Continue <span>→</span></button>
+          </div>
+          <label class="save-choice">
+            <input type="checkbox" id="saveHistory">
+            Save this interaction to my history
+          </label>
+        </div>
+
+        <div class="result-card hidden" id="resultCard">
+          <div class="result-heading">
+            <span class="feature-icon mint">✧</span>
+            <div>
+              <strong>VAANI's response</strong>
+              <small id="resultMeta">Ready</small>
+            </div>
+            <button class="text-button" id="readResult">Read aloud</button>
+            <button class="text-button" id="copyResult">Copy response</button>
+          </div>
+          <p id="resultText"></p>
+          <div class="demo-notice" id="demoNotice"></div>
+        </div>
+      </section>
+
+      <!-- Voice companion -->
+      <section class="view" id="view-voice">
+        <div class="page-intro">
+          <span class="eyebrow">HUMAN VOICE INTELLIGENCE</span>
+          <h1>A voice that feels natural.</h1>
+          <p>Choose your companion and prepare for a conversation. When OpenAI Realtime is configured, VAANI supports live, interruptible WebRTC voice. Browser speech remains a fallback.</p>
+        </div>
+
+        <div class="voice-layout">
+          <div class="voice-stage">
+            <div class="voice-visual">
+              <div class="voice-wave">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="voice-center">V</div>
+            </div>
+            <h2 id="voiceGreeting">Here with you.</h2>
+            <p id="voiceDescription">A patient, friendly space to ask anything.</p>
+            <span class="status-label" id="voiceStatus">BROWSER SPEECH READY · AI CHAT NEEDS PROVIDER</span>
+            <button class="primary-button" id="voiceStart">Start voice conversation</button>
+            <button class="text-button" id="voiceStop">Stop speaking</button>
+            <p class="tiny-note">Microphone starts only after you press Start. Browser speech availability varies by browser and language.</p>
+            <div class="voice-chat-log" id="voiceChatLog" aria-live="polite"></div>
+            <form id="voiceTextForm" class="voice-text-form">
+              <input id="voiceTextInput" maxlength="5000" placeholder="Or type a message…" aria-label="Message to VAANI">
+              <button class="primary-button" type="submit">Send</button>
+            </form>
+          </div>
+
+          <div class="voice-options">
+            <span class="eyebrow">CHOOSE YOUR COMPANION</span>
+            <button class="voice-choice selected" data-personality="friendly">
+              <span class="personality-avatar green">☺</span>
+              <span>
+                <strong>Friendly Companion</strong>
+                <small>Warm, patient, supportive</small>
+              </span>
+              <span class="check">✓</span>
+            </button>
+            <button class="voice-choice" data-personality="energetic">
+              <span class="personality-avatar orange">✦</span>
+              <span>
+                <strong>Energetic Buddy</strong>
+                <small>Curious, positive, motivating</small>
+              </span>
+              <span class="check">✓</span>
+            </button>
+            <button class="voice-choice" data-personality="wise">
+              <span class="personality-avatar purple">◉</span>
+              <span>
+                <strong>Wise Companion</strong>
+                <small>Calm, thoughtful, clear</small>
+              </span>
+              <span class="check">✓</span>
+            </button>
+            <div class="privacy-note">Voice and microphone permissions will only be requested when you start a configured voice session.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Documents -->
+      <section class="view" id="view-documents">
+        <div class="page-intro">
+          <span class="eyebrow">VISUAL INTELLIGENCE</span>
+          <h1>Bring your documents to life.</h1>
+          <p>PDFs and images will become easier to read, understand, and discuss.</p>
+        </div>
+        <div class="upload-card">
+          <div class="upload-symbol">▤</div>
+          <h2>Choose a document</h2>
+          <p>PDF, PNG, JPEG, or WebP · Up to 10 MB</p>
+          <label class="upload-button">
+            Select a file
+            <input type="file" id="documentInput" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
+          </label>
+          <div id="uploadStatus" class="upload-status" aria-live="polite">Files are processed in memory. Extracted text is not stored unless you choose to save it.</div>
+          <button class="primary-button hidden" id="useExtractedText">Understand extracted text</button>
+        </div>
+      </section>
+
+      <!-- Settings & privacy -->
+      <section class="view" id="view-settings">
+        <div class="page-intro">
+          <span class="eyebrow">YOUR DATA, YOUR CONTROL</span>
+          <h1>Settings & privacy.</h1>
+          <p>Manage your account security and personal data. These controls require you to be signed in.</p>
+        </div>
+        <div class="history-card">
+          <div class="history-head"><strong>Download your data</strong></div>
+          <p>Export your profile, preferences, and up to 500 recent saved interactions.</p>
+          <button class="primary-button" id="exportData">Export my data</button>
+        </div>
+        <div class="history-card">
+          <div class="history-head"><strong>Change password</strong></div>
+          <form id="passwordForm" class="settings-form">
+            <label>
+              Current password
+              <input id="currentPassword" type="password" autocomplete="current-password" required maxlength="128">
+            </label>
+            <label>
+              New password
+              <input id="newPassword" type="password" autocomplete="new-password" minlength="12" required maxlength="128">
+            </label>
+            <button class="primary-button" type="submit">Update password</button>
+            <p id="passwordStatus" role="status"></p>
+          </form>
+        </div>
+        <div class="history-card danger-zone">
+          <div class="history-head"><strong>Delete your account</strong></div>
+          <p>This permanently deletes your account, preferences, and saved history. You must confirm your password. This action cannot be undone.</p>
+          <form id="deleteAccountForm" class="settings-form">
+            <label>
+              Confirm password
+              <input id="deletePassword" type="password" autocomplete="current-password" required maxlength="128">
+            </label>
+            <button class="primary-button danger" type="submit">Permanently delete account</button>
+            <p id="deleteStatus" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Admin analytics -->
+      <section class="view" id="view-admin">
+        <div class="page-intro">
+          <span class="eyebrow">RESTRICTED ADMIN AREA</span>
+          <h1>Service overview.</h1>
+          <p>Aggregated usage only. User message contents are not shown.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-title">Registered users</span>
+            <strong id="adminUsers">—</strong>
+          </article>
+          <article class="feature-card">
+            <span class="feature-title">Saved interactions</span>
+            <strong id="adminInteractions">—</strong>
+          </article>
+        </div>
+        <div class="history-card">
+          <div class="history-head"><strong>Usage by operation</strong></div>
+          <div id="adminOperations" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- Your history -->
+      <section class="view" id="view-history">
+        <div class="page-intro">
+          <span class="eyebrow">YOUR PRIVATE SPACE</span>
+          <h1>Your history.</h1>
+          <p>Only interactions you explicitly chose to save appear here.</p>
+        </div>
+        <div class="history-card">
+          <div class="history-head">
+            <strong>Saved interactions</strong>
+            <button class="text-button danger" id="clearHistory">Delete all history</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <div class="empty-state">Sign in to view your saved interactions.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Sign-in / Sign-up modal -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-modal">
+      <button class="modal-close" id="closeAuth" aria-label="Close">×</button>
+      <span class="eyebrow">YOUR VAANI SPACE</span>
+      <h2 id="authTitle">Welcome back.</h2>
+      <p id="authSubtitle">Sign in to keep your preferences and saved history.</p>
+      <div class="auth-tabs">
+        <button class="active" data-auth-mode="login">Sign in</button>
+        <button data-auth-mode="register">Create account</button>
+      </div>
+      <form id="authForm">
+        <div id="nameField" class="hidden">
+          <label for="authName">Your name</label>
+          <input id="authName" autocomplete="name" minlength="2" maxlength="100">
+        </div>
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" type="email" autocomplete="email" required maxlength="254">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" required minlength="12" maxlength="128">
+        <small class="password-hint">Use at least 12 characters.</small>
+        <button class="primary-button full" type="submit" id="authSubmit">Sign in <span>→</span></button>
+        <div id="authError" class="form-error" role="alert"></div>
+      </form>
+      <p class="modal-privacy">Your password is securely hashed. Never share your password or one-time codes.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/api.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/voice.js" defer></script>
+  <script src="/assets/js/realtime.js" defer></script>
+  <script src="/assets/js/admin.js" defer></script>
+  <script src="/assets/js/settings.js" defer></script>
+</body>
+</html>
