@@ -13,7 +13,7 @@
 
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#home" aria-label="VAANI AI home">
-        <span class="brand-mark"></span>
+        <!-- <span class="brand-mark"></span> -->
         <span>
           <span class="brand-ai"></span>
         </span>
@@ -23,9 +23,9 @@
 
       <nav class="nav-list" aria-label="Main navigation">
         <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
-        <button class="nav-item" data-view="understand"><span>✧</span> Understand text</button>
-        <button class="nav-item" data-view="voice"><span>◖</span> Voice companion <i class="soon">BETA</i></button>
-        <button class="nav-item" data-view="documents"><span>▤</span> Documents</button>
+         <button class="nav-item" data-view="understand"><span>✧</span> Understand text</button>
+        <!-- <button class="nav-item" data-view="voice"><span>◖</span> Voice companion <i class="soon">BETA</i></button> -->
+        <!-- <button class="nav-item" data-view="documents"><span>▤</span> Documents</button> -->
         <button class="nav-item" data-view="history"><span>◷</span> Your history</button>
         <button class="nav-item" data-view="settings"><span>⚙</span> Settings & privacy</button>
         <button class="nav-item hidden" id="adminNav" data-view="admin"><span>▦</span> Admin analytics</button>
@@ -108,7 +108,7 @@
           </button>
           <button class="feature-card" data-go="voice">
             <span class="feature-icon lilac">◖</span>
-            <span class="feature-title">Talk with VAANI</span>
+            <span class="feature-title">Talk with AI</span>
             <span class="feature-desc">A voice companion for natural conversations. Microphone access starts only after you press the voice button.</span>
             <span class="feature-arrow">↗</span>
           </button>
@@ -125,7 +125,7 @@
             <div>
               <span class="eyebrow">A COMPANION THAT ADAPTS</span>
               <h3>One intelligence.<br>Many ways to help.</h3>
-              <p>Choose how VAANI communicates. Your preferences stay yours.</p>
+              <p>Choose how AI communicates. Your preferences stay yours.</p>
             </div>
             <div class="personality-row">
               <button class="personality selected" data-personality="friendly">
@@ -166,7 +166,7 @@
         <div class="page-intro">
           <span class="eyebrow">SMART CONTEXT INTELLIGENCE</span>
           <h1>Let's make sense of it.</h1>
-          <p>Paste text and choose how you'd like VAANI to help. Your text is not saved unless you ask. When AI is configured, submitted content is sent to that provider for processing; do not include passwords, OTPs, or sensitive information.</p>
+          <p>Paste text and choose how you'd like AI to help. Your text is not saved unless you ask. When AI is configured, submitted content is sent to that provider for processing; do not include passwords, OTPs, or sensitive information.</p>
         </div>
 
         <div class="work-card">
@@ -217,7 +217,7 @@
           <div class="result-heading">
             <span class="feature-icon mint">✧</span>
             <div>
-              <strong>VAANI's response</strong>
+              <strong>AI's response</strong>
               <small id="resultMeta">Ready</small>
             </div>
             <button class="text-button" id="readResult">Read aloud</button>
@@ -229,7 +229,7 @@
       </section>
 
       <!-- Voice companion -->
-      <section class="view" id="view-voice">
+      <!-- <section class="view" id="view-voice">
         <div class="page-intro">
           <span class="eyebrow">HUMAN VOICE INTELLIGENCE</span>
           <h1>A voice that feels natural.</h1>
@@ -286,10 +286,10 @@
             <div class="privacy-note">Voice and microphone permissions will only be requested when you start a configured voice session.</div>
           </div>
         </div>
-      </section>
+      </section> -->
 
       <!-- Documents -->
-      <section class="view" id="view-documents">
+      <!-- <section class="view" id="view-documents">
         <div class="page-intro">
           <span class="eyebrow">VISUAL INTELLIGENCE</span>
           <h1>Bring your documents to life.</h1>
@@ -306,7 +306,7 @@
           <div id="uploadStatus" class="upload-status" aria-live="polite">Files are processed in memory. Extracted text is not stored unless you choose to save it.</div>
           <button class="primary-button hidden" id="useExtractedText">Understand extracted text</button>
         </div>
-      </section>
+      </section> -->
 
       <!-- Settings & privacy -->
       <section class="view" id="view-settings">
@@ -397,7 +397,7 @@
   <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="auth-modal">
       <button class="modal-close" id="closeAuth" aria-label="Close">×</button>
-      <span class="eyebrow">YOUR VAANI SPACE</span>
+      <span class="eyebrow">YOUR AI SPACE</span>
       <h2 id="authTitle">Welcome back.</h2>
       <p id="authSubtitle">Sign in to keep your preferences and saved history.</p>
       <div class="auth-tabs">
