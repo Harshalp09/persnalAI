@@ -1,4 +1,4 @@
-# VAANI AI — Multilingual Personal Companion
+# Multilingual Personal Companion
 
 A privacy-conscious web application built with **HTML5, CSS3, Vanilla JavaScript, Python FastAPI, and MySQL**. The project combines text understanding, translation/summarization, document extraction, browser speech recognition, selectable companion personalities, optional neural speech, user preferences, and opt-in history.
 
