@@ -17,9 +17,6 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/ai", tags=["AI intelligence"])
 
 
-# --------------------------------------------------
-# TEXT AI
-# --------------------------------------------------
 
 @router.post("/text", response_model=TextResponse)
 @limiter.limit("20/minute")
@@ -65,9 +62,7 @@ def process_text(
     )
 
 
-# --------------------------------------------------
-# AI CHAT
-# --------------------------------------------------
+
 
 @router.post("/chat")
 @limiter.limit("20/minute")
@@ -96,9 +91,7 @@ def chat(
         )
 
 
-# --------------------------------------------------
-# AI CAPABILITIES
-# --------------------------------------------------
+
 
 @router.get("/capabilities")
 def capabilities():
@@ -166,9 +159,7 @@ def speech(
     )
 
 
-# --------------------------------------------------
-# REALTIME VOICE SESSION
-# --------------------------------------------------
+
 
 @router.post("/realtime-session")
 @limiter.limit("5/minute")

@@ -28,7 +28,7 @@ PERSONAS = {
     "wise": "You are Wise Companion: calm, thoughtful, respectful, and clear.",
 }
 
-# A shared client reuses TCP connections between requests.
+
 _HTTP_CLIENT = httpx.Client(
     timeout=httpx.Timeout(25.0, connect=5.0),
     limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
@@ -198,7 +198,7 @@ class AIProvider:
 
         messages = [{"role": "system", "content": system}]
 
-        # A smaller history reduces request size and processing time.
+        
         for item in (history or [])[-4:]:
             if (
                 isinstance(item, dict)
@@ -259,7 +259,7 @@ class AIProvider:
 
     @staticmethod
     def _offline(text: str, operation: str, target: str) -> str:
-        # Deterministic fallback; it does not pretend to be a language model.
+        
         if operation == "summarize":
             sentences = [
                 sentence.strip()

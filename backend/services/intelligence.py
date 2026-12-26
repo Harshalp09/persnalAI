@@ -48,7 +48,7 @@ def detect_language_hint(text: str) -> dict:
     if counts["kn"]: code="kn"
     elif counts["te"]: code="te"
     elif counts["dev"]:
-        # Hindi/Marathi share Devanagari; lexical hints are weak and must be confirmed.
+       
         marathi = len(re.findall(r"\b(आहे|आणि|मला|माझा|तुम्ही|करा|काय)\b", value))
         code = "mr" if marathi else "hi"
     elif counts["latin"]: code="en"
