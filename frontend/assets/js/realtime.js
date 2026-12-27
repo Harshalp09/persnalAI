@@ -1,10 +1,3 @@
-
-// ================================================
-// VAANI AI - REALTIME VOICE CONTROLLER
-// Groq AI + Free Browser Speech
-// No OpenAI Realtime API or WebRTC required
-// ================================================
-
 (() => {
     'use strict';
 
@@ -16,7 +9,6 @@
 
     if (!startButton) return;
 
-    // START VOICE CONVERSATION
     startButton.addEventListener('click', () => {
 
         if (typeof window.VaaniFallbackStart === 'function') {
@@ -34,7 +26,7 @@
 
     });
 
-    // STOP VOICE CONVERSATION
+   
     stopButton?.addEventListener('click', () => {
 
         if ('speechSynthesis' in window) {
