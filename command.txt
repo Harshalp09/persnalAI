@@ -1,54 +1,65 @@
-*** GENRATE THE ENVIROMENT
-python -m venv venv
-
-1)Activate your virtual environment
---->.\venv\Scripts\Activate.ps1
-
-**** DOWNLOAD UVICORN
-python -m pip install uvicorn
-
-*** INSTALL DEPANDACICES
-python -m pip install -r requirements.txt
-
-2)Start the backend
--->uvicorn backend.main:app --reload
-
-# 1. Open project
+# VAANI AI - COMPLETE TERMINAL COMMANDS
+# 1. OPEN PROJECT FOLDER
 cd D:\VAANI-AI
 
-# 2. Activate virtual environment
-.\venv\Scripts\Activate.ps1
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Start VAANI AI backend
-uvicorn backend.main:app --reload
-
-# 5. Stop server
-Ctrl + C
-
-# 6. Check Python version
+# 2. CHECK PYTHON VERSION
 python --version
 
-# 7. Check installed packages
-pip list
+# 3. CREATE VIRTUAL ENVIRONMENT (FIRST TIME ONLY)
+python -m venv venv
 
-# 8. Check MySQL connection
+# 4. ACTIVATE VIRTUAL ENVIRONMENT
+.\venv\Scripts\Activate.ps1
+
+# If PowerShell blocks activation, run:
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+# Activate again:
+.\venv\Scripts\Activate.ps1
+
+# 5. UPGRADE PIP
+python -m pip install --upgrade pip
+
+# 6. INSTALL PROJECT DEPENDENCIES
+python -m pip install -r requirements.txt
+
+# 7. INSTALL UVICORN (ONLY IF NOT ALREADY INSTALLED)
+python -m pip install uvicorn
+
+# 8. START VAANI AI BACKEND
+python -m uvicorn backend.main:app --reload
+
+# 9. OPEN WEBSITE
+# http://127.0.0.1:8000
+
+# 10. OPEN API DOCUMENTATION
+# http://127.0.0.1:8000/docs
+
+# 11. STOP SERVER
+# Press Ctrl + C
+
+
+# DATABASE AND PROJECT CHECKS
+
+# 12. CHECK INSTALLED PACKAGES
+python -m pip list
+
+# 13. CHECK MYSQL CONNECTION
 python -c "from sqlalchemy import create_engine; from backend.core.config import settings; e=create_engine(settings.DATABASE_URL); c=e.connect(); print('MySQL Connected Successfully'); c.close()"
 
-# 9. Check Git status
+# 14. CHECK GIT STATUS
 git status
 
-# 10. Add changes to Git
+# GITHUB COMMANDS
+
+# 15. ADD CHANGES
 git add .
 
-# 11. Commit changes
+# 16. COMMIT CHANGES
 git commit -m "Update VAANI AI"
 
-# 12. Push to GitHub
+# 17. PUSH TO GITHUB
 git push frist-code main
 
-Website: http://127.0.0.1:8000
-
-API Docs: http://127.0.0.1:8000/docs
+# CHECK REMOTE NAME IF PUSH FAILS
+git remote -v
