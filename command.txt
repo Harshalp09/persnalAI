@@ -1,8 +1,8 @@
-1)Activate your virtual environment
---->.\venv\Scripts\Activate.ps1
-
 *** GENRATE THE ENVIROMENT
 python -m venv venv
+
+1)Activate your virtual environment
+--->.\venv\Scripts\Activate.ps1
 
 **** DOWNLOAD UVICORN
 python -m pip install uvicorn
