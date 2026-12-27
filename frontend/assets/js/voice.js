@@ -1,259 +1,418 @@
 
+/* =====================================================
+   VAANI AI
+   Groq AI Chat + Browser Speech Recognition + TTS
+   Languages: English, Marathi, Hindi, Kannada, Telugu
+   Personalities: Friendly, Energetic, Wise
+===================================================== */
+
 (() => {
-  const $ = (selector) => document.querySelector(selector);
+    'use strict';
 
-  const log = $('#voiceChatLog');
-  if (!log) return;
+    const $ = (selector) => document.querySelector(selector);
 
-  const state = {
-    recognition: null,
-    active: false,
-    history: [],
-    personality: 'friendly',
-    language: 'en',
-    speed: 1
-  };
+    const log = $('#voiceChatLog');
 
-  const langMap = {
-    en: 'en-IN',
-    mr: 'mr-IN',
-    hi: 'hi-IN',
-    kn: 'kn-IN',
-    te: 'te-IN'
-  };
+    if (!log) return;
 
-  const add = (role, text) => {
-    const el = document.createElement('div');
-    el.className = `chat-bubble ${role}`;
-    el.textContent = text;
-    log.appendChild(el);
-    log.scrollTop = log.scrollHeight;
-  };
+    // APPLICATION STATE
+    const state = {
+        recognition: null,
+        active: false,
+        voiceMode: false,
+        busy: false,
+        history: [],
+        personality: 'friendly',
+        language: 'en',
+        speed: 1,
+        restartTimer: null
+    };
 
-  let activeAudio = null;
+    // LANGUAGE CONFIGURATION
+    const langMap = {
+        en: 'en-IN',
+        mr: 'mr-IN',
+        hi: 'hi-IN',
+        kn: 'kn-IN',
+        te: 'te-IN'
+    };
 
-  // SPEAK RESPONSE IN SELECTED LANGUAGE
-  const speak = async (text) => {
-    if (activeAudio) {
-      activeAudio.pause();
-      activeAudio = null;
+    // ADD CHAT MESSAGE
+    function addMessage(role, message) {
+        const element = document.createElement('div');
+
+        element.className = `chat-bubble ${role}`;
+        element.textContent = message;
+
+        log.appendChild(element);
+        log.scrollTop = log.scrollHeight;
     }
 
-    state.language = $('#languageSelect')?.value || 'en';
+    // UPDATE VOICE STATUS
+    function setStatus(message) {
+        const status = $('#voiceStatus');
 
-    const locale = langMap[state.language] || 'en-IN';
-
-    if (!('speechSynthesis' in window)) {
-      add('assistant', 'Speech playback is not supported in this browser.');
-      return;
+        if (status) {
+            status.textContent = message;
+        }
     }
 
-    const synth = window.speechSynthesis;
-    synth.cancel();
+    // GET SELECTED LANGUAGE
+    function getLanguage() {
+        state.language = $('#languageSelect')?.value || 'en';
 
-    let voices = synth.getVoices();
+        return state.language;
+    }
 
-    if (!voices.length) {
-      await new Promise(resolve => {
-        synth.addEventListener(
-          'voiceschanged',
-          resolve,
-          { once: true }
+    // GET SELECTED PERSONALITY
+    function getPersonality() {
+        const selected = document.querySelector(
+            '[data-personality].selected'
         );
-        setTimeout(resolve, 1200);
-      });
 
-      voices = synth.getVoices();
+        if (selected?.dataset.personality) {
+            state.personality = selected.dataset.personality;
+        }
+
+        return state.personality;
     }
 
-    const selectedVoice =
-      voices.find(v => v.lang.toLowerCase() === locale.toLowerCase()) ||
-      voices.find(v => v.lang.toLowerCase().startsWith(state.language + '-'));
+    // TEXT TO SPEECH
+    async function speak(text) {
+        if (!('speechSynthesis' in window)) {
+            setStatus('SPEECH PLAYBACK NOT SUPPORTED');
+            return;
+        }
 
-    const utterance = new SpeechSynthesisUtterance(text);
+        const synth = window.speechSynthesis;
 
-    utterance.lang = locale;
-    utterance.rate = state.speed;
+        // Stop previous speech
+        synth.cancel();
 
-    if (selectedVoice) {
-      utterance.voice = selectedVoice;
-    } else {
-      $('#voiceStatus').textContent =
-        `NO ${state.language.toUpperCase()} VOICE FOUND IN BROWSER`;
+        const language = getLanguage();
+        const locale = langMap[language] || 'en-IN';
+
+        let voices = synth.getVoices();
+
+        // Wait for browser voices
+        if (!voices.length) {
+            await new Promise(resolve => {
+                synth.addEventListener(
+                    'voiceschanged',
+                    resolve,
+                    { once: true }
+                );
+
+                setTimeout(resolve, 1000);
+            });
+
+            voices = synth.getVoices();
+        }
+
+        // Find matching language voice
+        const selectedVoice =
+            voices.find(voice =>
+                voice.lang.toLowerCase() === locale.toLowerCase()
+            ) ||
+            voices.find(voice =>
+                voice.lang.toLowerCase().startsWith(
+                    language + '-'
+                )
+            );
+
+        const utterance = new SpeechSynthesisUtterance(text);
+
+        utterance.lang = locale;
+        utterance.rate = state.speed;
+        utterance.pitch = 1;
+
+        if (selectedVoice) {
+            utterance.voice = selectedVoice;
+        }
+
+        return new Promise(resolve => {
+            utterance.onstart = () => {
+                setStatus('VAANI AI IS SPEAKING...');
+            };
+
+            utterance.onend = () => {
+                resolve();
+            };
+
+            utterance.onerror = () => {
+                resolve();
+            };
+
+            synth.speak(utterance);
+        });
     }
 
-    synth.speak(utterance);
-  };
+    // RESTART MICROPHONE
+    function restartListening() {
+        clearTimeout(state.restartTimer);
 
-  // SEND MESSAGE TO AI
-  async function send(message) {
-    const clean = message.trim();
+        if (!state.voiceMode || state.busy) return;
 
-    if (!clean) return;
+        state.restartTimer = setTimeout(() => {
+            if (!state.voiceMode || state.busy) return;
 
-    state.language = $('#languageSelect').value;
+            try {
+                state.recognition?.start();
+            } catch {
+                // Recognition is already active.
+            }
+        }, 500);
+    }
 
-    add('user', clean);
+    // SEND MESSAGE TO GROQ AI
+    async function sendMessage(message) {
+        const cleanMessage = message.trim();
 
-    state.history.push({
-      role: 'user',
-      content: clean
+        if (!cleanMessage || state.busy) return;
+
+        state.busy = true;
+
+        getLanguage();
+        getPersonality();
+
+        addMessage('user', cleanMessage);
+
+        const previousHistory = state.history.slice(-8);
+
+        state.history.push({
+            role: 'user',
+            content: cleanMessage
+        });
+
+        setStatus('VAANI AI IS THINKING...');
+
+        try {
+            const response = await VaaniAPI.request(
+                '/api/ai/chat',
+                {
+                    method: 'POST',
+
+                    body: JSON.stringify({
+                        message: cleanMessage,
+                        language: state.language,
+                        personality: state.personality,
+                        history: previousHistory
+                    })
+                }
+            );
+
+            const reply = response.reply;
+
+            if (!reply || typeof reply !== 'string') {
+                throw new Error('Invalid AI response received.');
+            }
+
+            // Display AI response
+            addMessage('assistant', reply);
+
+            state.history.push({
+                role: 'assistant',
+                content: reply
+            });
+
+            // Automatically speak response
+            await speak(reply);
+
+        } catch (error) {
+            addMessage(
+                'assistant',
+                `Unable to connect to AI service. ${error.message}`
+            );
+
+            setStatus('AI CONNECTION ERROR');
+
+        } finally {
+            state.busy = false;
+
+            // Continue conversation
+            if (state.voiceMode) {
+                restartListening();
+            } else {
+                setStatus('READY');
+            }
+        }
+    }
+
+    // INITIALIZE SPEECH RECOGNITION
+    function setupRecognition() {
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+            setStatus('SPEECH RECOGNITION NOT SUPPORTED');
+
+            return null;
+        }
+
+        const recognition = new SpeechRecognition();
+
+        recognition.lang =
+            langMap[getLanguage()] || 'en-IN';
+
+        recognition.interimResults = false;
+        recognition.continuous = false;
+        recognition.maxAlternatives = 1;
+
+        // MICROPHONE STARTED
+        recognition.onstart = () => {
+            state.active = true;
+
+            if (!state.busy) {
+                setStatus('LISTENING · SPEAK NOW');
+            }
+        };
+
+        // SPEECH RECEIVED
+        recognition.onresult = (event) => {
+            const transcript =
+                event.results[0][0].transcript;
+
+            if (transcript) {
+                sendMessage(transcript);
+            }
+        };
+
+        // MICROPHONE ERROR
+        recognition.onerror = (event) => {
+            state.active = false;
+
+            setStatus(`MICROPHONE ERROR: ${event.error}`);
+
+            if (
+                event.error === 'not-allowed' ||
+                event.error === 'service-not-allowed'
+            ) {
+                state.voiceMode = false;
+            }
+        };
+
+        // MICROPHONE STOPPED
+        recognition.onend = () => {
+            state.active = false;
+
+            if (state.voiceMode && !state.busy) {
+                restartListening();
+            } else if (!state.voiceMode && !state.busy) {
+                setStatus('READY');
+            }
+        };
+
+        return recognition;
+    }
+
+    // START VOICE MODE
+    window.VaaniFallbackStart = () => {
+        getLanguage();
+
+        if (!state.recognition) {
+            state.recognition = setupRecognition();
+        }
+
+        if (!state.recognition) {
+            addMessage(
+                'assistant',
+                'Speech recognition is not supported in this browser. Please type your message.'
+            );
+
+            return;
+        }
+
+        state.voiceMode = true;
+
+        state.recognition.lang =
+            langMap[state.language] || 'en-IN';
+
+        try {
+            state.recognition.start();
+        } catch {
+            setStatus('VOICE SESSION IS ALREADY ACTIVE');
+        }
+    };
+
+    // STOP VOICE MODE
+    function stopVoice() {
+        state.voiceMode = false;
+        state.active = false;
+
+        clearTimeout(state.restartTimer);
+
+        window.speechSynthesis?.cancel();
+
+        try {
+            state.recognition?.stop();
+        } catch {
+            // Already stopped.
+        }
+
+        setStatus('VOICE STOPPED');
+    }
+
+    // STOP BUTTON
+    $('#voiceStop')?.addEventListener(
+        'click',
+        stopVoice
+    );
+
+    // TEXT MESSAGE FORM
+    $('#voiceTextForm')?.addEventListener(
+        'submit',
+        (event) => {
+            event.preventDefault();
+
+            const input = $('#voiceTextInput');
+
+            if (!input) return;
+
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            input.value = '';
+
+            sendMessage(message);
+        }
+    );
+
+    // PERSONALITY SELECTION
+    document.querySelectorAll(
+        '[data-personality]'
+    ).forEach(button => {
+        button.addEventListener('click', () => {
+            state.personality =
+                button.dataset.personality;
+        });
     });
 
-    try {
-      const data = await VaaniAPI.request('/api/ai/chat', {
-        method: 'POST',
-        body: JSON.stringify({
-          message: clean,
-          language: state.language,
-          personality: state.personality,
-          history: state.history.slice(-8, -1)
-        })
-      });
+    // LANGUAGE SELECTION
+    $('#languageSelect')?.addEventListener(
+        'change',
+        () => {
+            getLanguage();
 
-      add('assistant', data.reply);
+            if (state.recognition) {
+                state.recognition.lang =
+                    langMap[state.language] || 'en-IN';
+            }
+        }
+    );
 
-      state.history.push({
-        role: 'assistant',
-        content: data.reply
-      });
+    // SPEECH SPEED
+    const speedControl = $('#speechSpeed');
 
-      await speak(data.reply);
-
-    } catch (error) {
-      add(
-        'assistant',
-        `I couldn't reach the conversational AI service. ${error.message}`
-      );
-    }
-  }
-
-  // MICROPHONE SPEECH RECOGNITION
-  function setupRecognition() {
-    const SpeechRecognition =
-      window.SpeechRecognition ||
-      window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      $('#voiceStatus').textContent =
-        'SPEECH RECOGNITION NOT SUPPORTED IN THIS BROWSER';
-
-      return null;
+    if (speedControl) {
+        speedControl.addEventListener('change', () => {
+            state.speed = Number(speedControl.value);
+        });
     }
 
-    const rec = new SpeechRecognition();
-
-    rec.lang = langMap[state.language] || 'en-IN';
-    rec.interimResults = false;
-    rec.continuous = false;
-
-    rec.onstart = () => {
-      $('#voiceStatus').textContent = 'LISTENING · YOU CAN SPEAK NOW';
-      state.active = true;
-    };
-
-    rec.onresult = (event) => {
-      send(event.results[0][0].transcript);
-    };
-
-    rec.onerror = (event) => {
-      $('#voiceStatus').textContent = `MICROPHONE: ${event.error}`;
-      state.active = false;
-    };
-
-    rec.onend = () => {
-      state.active = false;
-
-      if ($('#voiceStatus').textContent.startsWith('LISTENING')) {
-        $('#voiceStatus').textContent = 'READY';
-      }
-    };
-
-    return rec;
-  }
-
-  // START FALLBACK VOICE MODE
-  window.VaaniFallbackStart = () => {
-    state.language = $('#languageSelect').value;
-
-    if (!state.recognition) {
-      state.recognition = setupRecognition();
-    }
-
-    if (!state.recognition) {
-      add(
-        'assistant',
-        'Speech recognition is not supported. Please type your message.'
-      );
-      return;
-    }
-
-    try {
-      state.recognition.lang =
-        langMap[state.language] || 'en-IN';
-
-      state.recognition.start();
-
-    } catch {
-      $('#voiceStatus').textContent = 'VOICE SESSION ALREADY ACTIVE';
-    }
-  };
-
-  // STOP VOICE
-  $('#voiceStop').addEventListener('click', () => {
-    window.speechSynthesis?.cancel();
-
-    if (activeAudio) {
-      activeAudio.pause();
-      activeAudio = null;
-    }
-
-    try {
-      state.recognition?.stop();
-    } catch {}
-
-    $('#voiceStatus').textContent = 'VOICE STOPPED';
-  });
-
-  // TEXT MESSAGE FORM
-  $('#voiceTextForm').addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const input = $('#voiceTextInput');
-    const message = input.value;
-
-    input.value = '';
-
-    send(message);
-  });
-
-  // PERSONALITY SELECTION
-  document.querySelectorAll('[data-personality]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.personality = btn.dataset.personality;
-    });
-  });
-
-  // LANGUAGE SELECTION
-  $('#languageSelect').addEventListener('change', () => {
-    state.language = $('#languageSelect').value;
-
-    if (state.recognition) {
-      state.recognition.lang =
-        langMap[state.language] || 'en-IN';
-    }
-  });
-
-  // SPEECH SPEED
-  const speedControl = $('#speechSpeed');
-
-  if (speedControl) {
-    speedControl.addEventListener('change', () => {
-      state.speed = Number(speedControl.value);
-    });
-  }
-
-  // INITIAL SETTINGS
-  state.language = $('#languageSelect').value;
+    // INITIALIZE
+    getLanguage();
+    getPersonality();
 
 })();
